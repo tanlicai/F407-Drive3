@@ -95,7 +95,7 @@ r(55,'10k','3V3 IMU_CS',111,59)
 add('U8','BUF','74LVC14A','A1 E1A B1 E1B A2 E2A GND E2B B2 E3A A3 E3B B3 3V3',85,49,0,'1A 1Y 2A 2Y 3A 3Y GND 4Y 4A 5Y 5A 6Y 6A VCC')
 c(68,'3V3 GND',80,46,180)
 for i,(k,s) in enumerate([(i,s)for i in range(1,4)for s in 'AB']):
-    r(60+i,'4.7k',f'5V {s}{k}',72+i*2.4,49,-90)
+    r(60+i,'4.7k',f'5V {s}{k}',69+i*2.4,49,-90)
 add('J4','H4','USART1','GND 3V3 TX1 RX1',128,54,0,'GND VCC TX RX')
 add('J5','H4I','I2C1','GND 3V3 SCL SDA',149,54,0,'GND VCC SCL SDA')
 add('J6','H4F','OLED 0.96 in','GND 3V3 SCL SDA',139,76,0,'GND VCC SCL SDA')
@@ -134,6 +134,7 @@ def pads():
             if (a+b['a'])%180:w,l=l,w
             for _ in range(b['a']//90):u,v=-v,u
             yield ref,j,num,b['nets'][int(num)-1],b['x']+u*.0254,b['y']-v*.0254,w,l,bool(h)
+
 
 
 
