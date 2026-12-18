@@ -24,7 +24,7 @@ for i,x in enumerate([10,22],1):
 r(1,'47k','P_GATE BAT',28,18)
 r(2,'1k','P_GATE SW_CTL',28,23,-90)
 add('D1','Z','BZT52C12','BAT P_GATE',30,13,90)
-add('D2','TVS','SMBJ15A','VM GND',17,32)
+add('D2','TVS','SMBJ15A','VM GND',17,34)
 c(1,'VM GND',20,41,0,'EL')
 add('J2','PH','PH-2.0','AUX12 GND',6,57,90,'+12V GND')
 add('F1','PTC','750mA','VM AUX12',13,57,180)
@@ -107,24 +107,24 @@ for i,x in enumerate([51,94,137],1):
     def net(ns):return ' '.join(n if n in ['GND','VM','5V','3V3','DRV_RUN','-'] else n+str(i) for n in ns.split())
     add('M'+str(i),'XH','XH-6A / 2.50',net('MA 5V A B GND MB'),x,6,0,'OUT1 VCC A B GND OUT2')
     pins='VM VCP CPH CPL GND VREF AVDD DVDD nFAULT SNSOUT SO IDRIVE nSLEEP EN PH GND GH1 SH1 GL1 SN SP GL2 SH2 GH2 EP'
-    add('U'+str(i+8),'DRV','DRV8701E',net('VM CP CH CL GND REF AV DV FLT - SO ID DRV_RUN PWM DIR GND GAH MA GAL GND SP GBL MB GBH GND'),x,39,-90,pins)
+    add('U'+str(i+8),'DRV','DRV8701E',net('VM CP CH CL GND REF AV DV FLT - SO ID DRV_RUN PWM DIR GND GBH MB GBL GND SP GAL MA GAH GND'),x,39,-90,pins)
     for t,(side,d) in enumerate([('A',-1),('B',1)]):
         add('Q'+str(j+2*t+1),'NM','AOD4184A',net(f'G{side}H VM M{side}'),x+d*14,12,90,'G D S')
         add('Q'+str(j+2*t+2),'NM','AOD4184A',net(f'G{side}L M{side} SP'),x+d*9,25,90,'G D S')
     add('RS'+str(i),'RS','50mR / 2W',net('SP GND'),x,31,-90)
     c(j,'VM GND',x,17,0,'EL')
-    c(j+1,'VM GND',x+4,36,0)
-    c(j+2,'VM GND',x+8.5,36,180,'U10')
-    c(j+3,net('CP VM'),x+5.1,38.3,0,'U1')
-    c(j+4,net('CH CL'),x+4,40.7,-90)
-    c(j+5,net('AV GND'),x+2,44,-90,'U1')
-    c(j+6,net('DV GND'),x-.5,44,-90,'U1')
-    r(j, '6.2k',net('AV REF'),x+5,43)
-    r(j+1,'10k',net('REF GND'),x+8,43)
-    r(j+2,'200k',net('ID GND'),x-4,43)
-    r(j+3,'10k',net('3V3 FLT'),x-7,43)
-    r(j+4,'10k',net('SO I'),x-6,40,180)
-    r(j+5,'12k',net('I GND'),x-9,40,180)
+    c(j+1,'VM GND',x-4,36,180)
+    c(j+2,'VM GND',x-8.5,36,0,'U10')
+    c(j+3,net('CP VM'),x-5.1,38.3,180,'U1')
+    c(j+4,net('CH CL'),x-4,40.7,-90)
+    c(j+5,net('AV GND'),x-2,44,-90,'U1')
+    c(j+6,net('DV GND'),x+.5,44,-90,'U1')
+    r(j, '6.2k',net('AV REF'),x-5,44,180)
+    r(j+1,'10k',net('REF GND'),x-8,44,180)
+    r(j+2,'200k',net('ID GND'),x+4,45)
+    r(j+3,'10k',net('3V3 FLT'),x+8,45)
+    r(j+4,'10k',net('SO I'),x+6,42,0)
+    r(j+5,'12k',net('I GND'),x+9,42,0)
 
 def pads():
     for ref,b in parts.items():
@@ -133,5 +133,7 @@ def pads():
             if (a+b['a'])%180:w,l=l,w
             for _ in range(b['a']//90):u,v=-v,u
             yield ref,j,num,b['nets'][int(num)-1],b['x']+u*.0254,b['y']-v*.0254,w,l,bool(h)
+
+
 
 
