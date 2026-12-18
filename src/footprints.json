@@ -5379,251 +5379,440 @@
   ]
  },
  "H2": {
-  "code": "",
-  "part": "Header 1x2",
-  "title": "HDR-TH_1x2_P2.54",
+  "code": "C124375",
+  "part": "HDR-TH_2P-P2.54-V-M-1",
+  "title": "HDR-TH_2P-P2.54-V-M-1",
   "pads": [
    [
-    "1",
-    -50.0,
-    0,
-    0,
-    {
-     "padType": "RECT",
-     "width": 67,
-     "height": 67
-    },
-    {
-     "holeType": "ROUND",
-     "width": 40,
-     "height": 40
-    },
-    0
-   ],
-   [
     "2",
-    50.0,
+    50,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 70.866,
+     "height": 70.866
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
+    },
+    0
+   ],
+   [
+    "1",
+    -50,
+    0,
+    0,
+    {
+     "padType": "RECT",
+     "width": 70.866,
+     "height": 70.866,
+     "radius": 0
+    },
+    {
+     "holeType": "ROUND",
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ]
   ],
   "silk": [
    [
-    5,
+    10,
     [
-     "R",
      -100,
      50,
-     200,
+     "L",
      100,
-     0,
-     0
+     50,
+     100,
+     -50,
+     -100,
+     -50,
+     -100,
+     50
     ]
    ]
   ]
  },
  "H4": {
-  "code": "",
-  "part": "Header 1x4",
-  "title": "HDR-TH_1x4_P2.54",
+  "code": "C124378",
+  "part": "HDR-TH_4P-P2.54-V-M",
+  "title": "HDR-TH_4P-P2.54-V-M",
   "pads": [
    [
     "1",
-    -150.0,
+    -150,
     0,
     0,
     {
      "padType": "RECT",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929,
+     "radius": 0
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ],
    [
     "2",
-    -50.0,
+    -50,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ],
    [
     "3",
-    50.0,
+    50,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ],
    [
     "4",
-    150.0,
+    150,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ]
   ],
   "silk": [
    [
-    5,
+    10,
     [
-     "R",
+     -99.074,
+     50,
+     "L",
+     200,
+     50,
+     200,
+     -50,
+     -200,
+     -50,
      -200,
      50,
-     400,
-     100,
-     0,
-     0
+     -99.074,
+     50
+    ]
+   ],
+   [
+    10,
+    [
+     -99.074,
+     50,
+     "L",
+     -99.074,
+     -50
     ]
    ]
   ]
  },
  "H5": {
-  "code": "",
-  "part": "Header 1x5",
-  "title": "HDR-TH_1x5_P2.54",
+  "code": "C124379",
+  "part": "HDR-TH_5P-P2.54-V-M",
+  "title": "HDR-TH_5P-P2.54-V-M",
   "pads": [
    [
     "1",
-    -200.0,
+    -200,
     0,
     0,
     {
      "padType": "RECT",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929,
+     "radius": 0
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ],
    [
     "2",
-    -100.0,
+    -100,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ],
    [
     "3",
-    0.0,
+    0,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ],
    [
     "4",
-    100.0,
+    100,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ],
    [
     "5",
-    200.0,
+    200,
     0,
     0,
     {
      "padType": "ELLIPSE",
-     "width": 67,
-     "height": 67
+     "width": 66.929,
+     "height": 66.929
     },
     {
      "holeType": "ROUND",
-     "width": 40,
-     "height": 40
+     "width": 43.308,
+     "height": 43.308
     },
     0
    ]
   ],
   "silk": [
    [
-    5,
+    10,
     [
-     "R",
+     250,
+     50,
+     "L",
+     250,
+     -50
+    ]
+   ],
+   [
+    10,
+    [
+     250,
+     -50,
+     "L",
+     -250,
+     -50
+    ]
+   ],
+   [
+    10,
+    [
+     -250,
+     -50,
+     "L",
+     -250,
+     50
+    ]
+   ],
+   [
+    10,
+    [
      -250,
      50,
-     500,
-     100,
-     0,
-     0
+     "L",
+     250,
+     50
+    ]
+   ],
+   [
+    10,
+    [
+     -149.074,
+     50,
+     "L",
+     -149.074,
+     -50
+    ]
+   ]
+  ]
+ },
+ "H4F": {
+  "code": "C2905415",
+  "part": "HDR-TH_4P-P2.54-V-F",
+  "title": "HDR-TH_4P-P2.54-V-F",
+  "pads": [
+   [
+    "1",
+    -150,
+    0,
+    0,
+    {
+     "padType": "RECT",
+     "width": 66.929,
+     "height": 66.929,
+     "radius": 0
+    },
+    {
+     "holeType": "ROUND",
+     "width": 43.308,
+     "height": 43.308
+    },
+    0
+   ],
+   [
+    "2",
+    -50,
+    0,
+    0,
+    {
+     "padType": "ELLIPSE",
+     "width": 66.929,
+     "height": 66.929
+    },
+    {
+     "holeType": "ROUND",
+     "width": 43.308,
+     "height": 43.308
+    },
+    0
+   ],
+   [
+    "3",
+    50,
+    0,
+    0,
+    {
+     "padType": "ELLIPSE",
+     "width": 66.929,
+     "height": 66.929
+    },
+    {
+     "holeType": "ROUND",
+     "width": 43.308,
+     "height": 43.308
+    },
+    0
+   ],
+   [
+    "4",
+    150,
+    0,
+    0,
+    {
+     "padType": "ELLIPSE",
+     "width": 66.929,
+     "height": 66.929
+    },
+    {
+     "holeType": "ROUND",
+     "width": 43.308,
+     "height": 43.308
+    },
+    0
+   ]
+  ],
+  "silk": [
+   [
+    10,
+    [
+     208.268,
+     50,
+     "L",
+     208.268,
+     -50
+    ]
+   ],
+   [
+    10,
+    [
+     -208.268,
+     50,
+     "L",
+     208.268,
+     50
+    ]
+   ],
+   [
+    10,
+    [
+     -99.074,
+     50,
+     "L",
+     -99.074,
+     -50
+    ]
+   ],
+   [
+    10,
+    [
+     -208.268,
+     -50,
+     "L",
+     208.268,
+     -50
+    ]
+   ],
+   [
+    10,
+    [
+     -208.268,
+     50,
+     "L",
+     -208.268,
+     -50
     ]
    ]
   ]

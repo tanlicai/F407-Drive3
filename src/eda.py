@@ -2,7 +2,6 @@ from board import *
 from hashlib import sha256
 from itertools import count
 from math import cos,sin,pi
-import csv
 
 root=Path('F407-Drive3')
 def enc(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
@@ -97,8 +96,8 @@ order=json.loads(Path(__file__).with_name('order.json').read_text(encoding='utf8
 def device(ref):
     b=parts[ref];k=b['pkg'];d=lib[k];val=b['value']
     a={'Symbol':uid('S'+k),'Footprint':uid('F'+k),'Designator':ref.rstrip('0123456789')+'?','Name':'={Manufacturer Part}','Value':val,'Add into BOM':'yes','Convert to PCB':'yes'}
-    code,mpn,mfr,src=order[devicekey(ref)[1:]]
-    a.update({'Manufacturer Part':mpn,'Manufacturer':mfr,'Supplier Part':code,'Supplier':'LCSC'})
+    code,mpn,mfr,src,name,value=order[devicekey(ref)[1:]]
+    a.update({'Value':value,'Name':name,'Function':val,'Manufacturer Part':mpn,'Manufacturer':mfr,'Supplier Part':code,'Supplier':'LCSC'})
     doc('DEVICE',devicekey(ref),title='D3_'+k+'_'+val.replace('/','_'),attributes=a,source=src,images=[],tags=[])
     return rows
 def layer(i,t,name,col):
@@ -151,8 +150,8 @@ def place(ref,x,y,omit=()):
     for key,value in [('Symbol',uid('S'+k)),('Device',uid(devicekey(ref))),('Footprint',uid('F'+k)),('Unique ID',uid(ref))]:
         attr(id,key,value)
     attr(id,'Designator',ref,x,y-h-11,'CENTER_MIDDLE',14,ink)
-    attr(id,'Name','={Manufacturer Part}')
-    attr(id,'Value',b['value'],x,y+h+12,'CENTER_MIDDLE',13,ink)
+    attr(id,'Name',order[devicekey(ref)[1:]][4])
+    attr(id,'Function',b['value'],x,y+h+12,'CENTER_MIDDLE',13,ink)
     for num,u,v in P:
         n=b['nets'][num-1];a=x+u;t=y+v;d=1 if u>0 else -1
         if num in omit:continue

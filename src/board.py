@@ -2,8 +2,7 @@
 from pathlib import Path
 import json
 lib=json.loads(Path(__file__).with_name('footprints.json').read_text(encoding='utf8'))
-lib['H4I']={**lib['H4'],'title':'HDR-TH_1x4_P2.54_I2C'}
-lib['H4F']={**lib['H4'],'title':'SOCKET-TH_1x4_P2.54_OLED'}
+lib['H4I']=lib['H4']
 W,H=166,116
 holes=[(4,4),(162,4),(4,112),(162,112)]
 parts={}
