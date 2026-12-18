@@ -1,0 +1,124 @@
+{
+  "name": "F407-Drive3",
+  "owner_uuid": "",
+  "creator_uuid": "",
+  "modifier_uuid": "",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "2adcfcebc36f7f45": {
+        "uuid": "2adcfcebc36f7f45",
+        "title": "Drive3",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "2975e14aacc0811a": {
+        "uuid": "2975e14aacc0811a",
+        "name": "Drive3",
+        "board": "",
+        "source": "",
+        "version": "1797611574453",
+        "updateTime": 1797611574453
+      }
+    },
+    "sheets": {
+      "d6c74e8a35f2fc38": {
+        "uuid": "d6c74e8a35f2fc38",
+        "title": "01 母线与逻辑电源",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
+      },
+      "e18e9ca793a30cf3": {
+        "uuid": "e18e9ca793a30cf3",
+        "title": "02 三路舵机电源",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
+      },
+      "6128434e1814a267": {
+        "uuid": "6128434e1814a267",
+        "title": "03 主控与时钟",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
+      },
+      "863402cbb15bf372": {
+        "uuid": "863402cbb15bf372",
+        "title": "04 传感器与接口",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
+      },
+      "c7cc75b47bd16466": {
+        "uuid": "c7cc75b47bd16466",
+        "title": "05 电机一",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
+      },
+      "c8a45adddd77f74c": {
+        "uuid": "c8a45adddd77f74c",
+        "title": "06 电机二",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
+      },
+      "443154d0b136dbfd": {
+        "uuid": "443154d0b136dbfd",
+        "title": "07 电机三",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
+      }
+    },
+    "pcbs": {
+      "4c202baa21674625": {
+        "uuid": "4c202baa21674625",
+        "title": "Drive3",
+        "board": "2adcfcebc36f7f45",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797612039487",
+        "updateTime": 1797612039487
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": ""
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "d6c74e8a35f2fc38",
+    "settings": {}
+  },
+  "default_sheet": "d6c74e8a35f2fc38"
+}

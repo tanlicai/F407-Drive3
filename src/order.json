@@ -1,0 +1,284 @@
+{
+  "XT_XT60PW-F": [
+    "C428722",
+    "XT60PW-F",
+    "AMASS(艾迈斯)",
+    "b9a31963c07d49b5aaa61d5b053db49b|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "SW_C319012": [
+    "C319012",
+    "SS-12D10L5",
+    "XKB Connection(中国星坤)",
+    "4a1d17ec7d1d477c9492fe21becd4728|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "PM_AOD403": [
+    "C28969",
+    "AOD403",
+    "AOS",
+    "88ce005a36024d8f9c7f5b05d3bdaff7|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_47k": [
+    "C25819",
+    "0603WAF4702T5E",
+    "UNI-ROYAL(厚声)",
+    "eb537ff4734a4a4099440e2c368dc594|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_1k": [
+    "C22548",
+    "RC0603FR-071KL",
+    "YAGEO(国巨)",
+    "3a88329dfeba4ae2b7e97c1498192bee|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "Z_BZT52C12": [
+    "C5464725",
+    "BZT52C12-WH-SOD-123",
+    "SY(顺烨)",
+    "0d0e5f9f448b47efa63e0af2135e13af|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "TVS_SMBJ15A": [
+    "C357961",
+    "SMBJ15A",
+    "DOWO(东沃)",
+    "9a1593d1216344c29a56d306ce854ef8|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "EL_470u/25V": [
+    "C2973800",
+    "25YXA470MEFC10X12.5",
+    "",
+    "cffb8abfa941447c890ce9ea0cfe2d8a|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "PH_PH-2.0": [
+    "C20504437",
+    "B2B-PH-K-S",
+    "JST",
+    "8b3254ac4be443308ea573964f926d8c|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "PTC_750mA": [
+    "C49196638",
+    "1206L075/36NR",
+    "LUTE(陆特)",
+    "140b407406a94c278e7ae596206f4b24|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_56k": [
+    "C23206",
+    "0603WAF5602T5E",
+    "UNI-ROYAL(厚声)",
+    "5b160a02740a4a05b51e666ce1090eeb|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_10k": [
+    "C25804",
+    "0603WAF1002T5E",
+    "UNI-ROYAL(厚声)",
+    "b948db94476e4027ac8953235755ec96|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "C_100n": [
+    "C14663",
+    "CC0603KRX7R9BB104",
+    "YAGEO(国巨)",
+    "96b39256cc3f4d80bd3b503deb4f3328|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "LDO_AMS1117-3.3": [
+    "C6186",
+    "AMS1117-3.3",
+    "Advanced Monolithic Systems",
+    "9f9c6cb41c7449fd8acf96aceed2661a|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "U10_10u/50V": [
+    "C13585",
+    "CL31A106KBHNNNE",
+    "SAMSUNG(三星)",
+    "7e420c672c864e52b016f9ca4bfdb5ec|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "TA_22u/Ta": [
+    "C7198",
+    "TAJB226K010RNJ",
+    "Kyocera AVX",
+    "421ae7de49d84cbaa41a863ad692123f|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "BUCK_TPS56637": [
+    "C841386",
+    "TPS56637RPAR",
+    "TI(德州仪器)",
+    "564f28ac26be44d7bffea349328ceb5d|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "L_3.3uH": [
+    "C5448588",
+    "XAL7030-332MEC",
+    "Coilcraft(线艺)",
+    "95807abcc4574ae5b1944b39aeb7dc7d|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "U22_22u/25V": [
+    "C45783",
+    "CL21A226MAQNNNE",
+    "SAMSUNG(三星)",
+    "159c3da60be9490abf4e97599788a0d5|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_73.2k": [
+    "C14890",
+    "0603WAF7322T5E",
+    "UNI-ROYAL(厚声)",
+    "bf0fcc6db9994a689f68e5d251f8f662|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_100": [
+    "C22775",
+    "0603WAF1000T5E",
+    "UNI-ROYAL(厚声)",
+    "5303080f43d74b41ae76fc5142aa97e5|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H3_SERVO 1": [
+    "C49257",
+    "2.54-1*3P针",
+    "BOOMELE(博穆精密)",
+    "fcc8b7ab7d4046188f57c59f3b17b90d|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H3_SERVO 2": [
+    "C49257",
+    "2.54-1*3P针",
+    "BOOMELE(博穆精密)",
+    "fcc8b7ab7d4046188f57c59f3b17b90d|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H3_SERVO 3": [
+    "C49257",
+    "2.54-1*3P针",
+    "BOOMELE(博穆精密)",
+    "fcc8b7ab7d4046188f57c59f3b17b90d|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "MCU_STM32F407VET6": [
+    "C28730",
+    "STM32F407VET6",
+    "ST(意法半导体)",
+    "c0a91d36426e427bbf852c12745c717d|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "U2_2.2u": [
+    "C23630",
+    "CL10A225KO8NNNC",
+    "SAMSUNG(三星)",
+    "6190094a031a4d0abfa2344d5a476e28|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_10R": [
+    "C22859",
+    "0603WAF100JT5E",
+    "UNI-ROYAL(厚声)",
+    "5cb4c73985f54777a122052b348caa70|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "U1_1u/50V": [
+    "C28323",
+    "CL21B105KBFNNNE",
+    "SAMSUNG(三星)",
+    "89c7d63b9d074e6dae4b7baf00fed93b|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "XTAL_8MHz / 12p": [
+    "C5181478",
+    "3225 8M 12PF 10PPM",
+    "SOSET(索斯特)",
+    "bab705fe24bd43a98a59c755b57322b5|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "C_18p": [
+    "C1647",
+    "CL10C180JB8NNNC",
+    "SAMSUNG(三星)",
+    "4b2c165d9f594f57bf63c4985105d701|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "KEY_RESET": [
+    "C52175904",
+    "TS-1088-AR02026",
+    "XUNPU(讯普)",
+    "da3958165e554bb1bbba8c07a2bda7a3|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H2_BOOT0": [
+    "C124375",
+    "B-2100S02P-A110",
+    "Ckmtw(灿科盟)",
+    "413e1ee0270e47adab3cd56aebe55635|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H2_BOOT1": [
+    "C124375",
+    "B-2100S02P-A110",
+    "Ckmtw(灿科盟)",
+    "413e1ee0270e47adab3cd56aebe55635|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H5_SWD": [
+    "C124379",
+    "B-2100S05P-A110",
+    "Ckmtw(灿科盟)",
+    "c8ade3d632234d6d8115ad343498eb8e|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "IMU_ICM-42688-P": [
+    "C1850418",
+    "ICM-42688-P",
+    "TDK InvenSense(应美盛)",
+    "443ba5de268a403d978bf2f06e3d8d0e|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "BUF_74LVC14A": [
+    "C4473003",
+    "74LVC14APW/S999118",
+    "Nexperia(安世)",
+    "a04844ddf76e4c53ac57d67d509f6f18|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_4.7k": [
+    "C23162",
+    "0603WAF4701T5E",
+    "UNI-ROYAL(厚声)",
+    "0f0661658cdd4f45888ea39caf7e9650|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H4_USART1": [
+    "C124378",
+    "B-2100S04P-A110",
+    "Ckmtw(灿科盟)",
+    "03f2d26dc66a4070bdf551926e792598|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H4I_I2C1": [
+    "C124378",
+    "B-2100S04P-A110",
+    "Ckmtw(灿科盟)",
+    "03f2d26dc66a4070bdf551926e792598|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "H4F_OLED 0.96 in": [
+    "C2905415",
+    "KH-2.54FH-1X4P-H8.5",
+    "kinghelm(金航标)",
+    "decc350dbee248eba145046a7334900a|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "XH_XH-6A / 2.50": [
+    "C2908604",
+    "XH-6A",
+    "HCTL(华灿天禄)",
+    "fe9af120faff4e1e9c6d0306d7f4db8c|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "DRV_DRV8701E": [
+    "C90964",
+    "DRV8701ERGER",
+    "TI(德州仪器)",
+    "18b7ca61a52d4f65b75dfbbf85e349d7|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "NM_AOD4184A": [
+    "C99124",
+    "AOD4184A",
+    "AOS",
+    "3b01c24543c44efe975b6e738665c962|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "RS_50mR / 2W": [
+    "C2962786",
+    "HoLLR2512-2W-50mR-1%",
+    "Milliohm(毫欧)",
+    "f71b8f2144d44baebf47772b376f3091|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_6.2k": [
+    "C4260",
+    "0603WAF6201T5E",
+    "UNI-ROYAL(厚声)",
+    "e39b8f997d50447eb488696b49b20a76|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_200k": [
+    "C25811",
+    "0603WAF2003T5E",
+    "UNI-ROYAL(厚声)",
+    "8492e9c42c704af98a070b91ba967cca|0819f05c4eef4c71ace90d822a990e87"
+  ],
+  "R_12k": [
+    "C22790",
+    "0603WAF1202T5E",
+    "UNI-ROYAL(厚声)",
+    "c0e62b9654ad41e4be04ba5f1c35ce65|0819f05c4eef4c71ace90d822a990e87"
+  ]
+}

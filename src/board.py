@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 lib=json.loads(Path(__file__).with_name('footprints.json').read_text(encoding='utf8'))
+lib['H4I']={**lib['H4'],'title':'HDR-TH_1x4_P2.54_I2C'}
+lib['H4F']={**lib['H4'],'title':'SOCKET-TH_1x4_P2.54_OLED'}
 W,H=166,116
 holes=[(4,4),(162,4),(4,112),(162,112)]
 parts={}
@@ -96,8 +98,8 @@ c(68,'3V3 GND',80,46,180)
 for i,(k,s) in enumerate([(i,s)for i in range(1,4)for s in 'AB']):
     r(60+i,'4.7k',f'5V {s}{k}',72+i*2.4,49,-90)
 add('J4','H4','USART1','GND 3V3 TX1 RX1',128,54,0,'GND VCC TX RX')
-add('J5','H4','I2C1','GND 3V3 SCL SDA',149,54,0,'GND VCC SCL SDA')
-add('J6','H4','OLED 0.96 in','GND 3V3 SCL SDA',139,76,0,'GND VCC SCL SDA')
+add('J5','H4I','I2C1','GND 3V3 SCL SDA',149,54,0,'GND VCC SCL SDA')
+add('J6','H4F','OLED 0.96 in','GND 3V3 SCL SDA',139,76,0,'GND VCC SCL SDA')
 r(56,'4.7k','3V3 SCL',135,62)
 r(57,'4.7k','3V3 SDA',135,64)
 c(69,'3V3 GND',135,72)

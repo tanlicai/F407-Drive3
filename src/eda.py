@@ -76,21 +76,30 @@ def symbol(b):
         line((-14,0),(-10,0),(9,-8));line((9,0),(14,0))
     elif k=='L':
         line(*[(i-14,-round(7*abs(sin(i*pi/7)),2))for i in range(29)])
+    elif k in ('PM','NM'):
+        line((-35,0),(-16,0));line((-16,-16),(-16,16))
+        for v in [-14,0,14]:line((-10,v-4),(-10,v+4))
+        line((-10,-14),(8,-14),(8,-25),(35,-25))
+        line((-10,14),(8,14),(8,25),(35,25))
+        line((-10,0),(8,0),(8,14))
+        if k=='NM':line((-3,-4),(-9,0),(-3,4))
+        else:line((-7,-4),(-1,0),(-7,4))
     else:rect(-w,-h,w,h,width=1.5,partId=pid)
     for num,x,y in P:
         d=1 if x<0 else -1
-        pin=put('PIN',partId=pid,locked=False,zIndex=-1,x=x,y=-y,length=abs(x)-w,rotation=0 if x<0 else 180,color=ink,display=True,pinShape='NONE')
+        pin=put('PIN',uid('pin'+k+str(num)),partId=pid,locked=False,zIndex=-1,x=x,y=-y,length=abs(x)-w,rotation=0 if x<0 else 180,color=ink,display=True,pinShape='NONE')
         attr(pin,'Pin Number',num,None if simple else x+d*9,y-6,'CENTER_MIDDLE',9.5,grey,pid)
-        attr(pin,'Pin Name',b['pins'][num-1],None if simple else d*(-w+6),y,'LEFT_MIDDLE' if d>0 else 'RIGHT_MIDDLE',12,ink,pid)
+        attr(pin,'Pin Name',b['pins'][num-1],None if simple or k in ['NM','PM'] else d*(-w+6),y,'LEFT_MIDDLE' if d>0 else 'RIGHT_MIDDLE',12,ink,pid)
         attr(pin,'Pin Type','Passive',part=pid)
     return rows
 def devicekey(ref):return 'D'+parts[ref]['pkg']+'_'+parts[ref]['value']
+order=json.loads(Path(__file__).with_name('order.json').read_text(encoding='utf8'))
 def device(ref):
     b=parts[ref];k=b['pkg'];d=lib[k];val=b['value']
-    a={'Symbol':uid('S'+k),'Footprint':uid('F'+k),'Designator':ref.rstrip('0123456789')+'?','Name':val,'Value':val,'Add into BOM':'yes','Convert to PCB':'yes'}
-    if not (k=='R' and val!='10k' or k=='C' and val!='100n'):
-        a.update({'Manufacturer Part':d['part'],'Supplier Part':d['code'],'Supplier':'LCSC'})
-    doc('DEVICE',devicekey(ref),title='D3_'+k+'_'+val.replace('/','_'),attributes=a,source='',images=[],tags=[])
+    a={'Symbol':uid('S'+k),'Footprint':uid('F'+k),'Designator':ref.rstrip('0123456789')+'?','Name':'={Manufacturer Part}','Value':val,'Add into BOM':'yes','Convert to PCB':'yes'}
+    code,mpn,mfr,src=order[devicekey(ref)[1:]]
+    a.update({'Manufacturer Part':mpn,'Manufacturer':mfr,'Supplier Part':code,'Supplier':'LCSC'})
+    doc('DEVICE',devicekey(ref),title='D3_'+k+'_'+val.replace('/','_'),attributes=a,source=src,images=[],tags=[])
     return rows
 def layer(i,t,name,col):
     put('LAYER',['LAYER',i],layerId=i,layerType=t,layerName=name,use=True,show=True,locked=False,activeColor=col,inactiveColor=col,activateTransparency=1,inactiveTransparency=1)
@@ -130,9 +139,10 @@ def zone(x,y,u,v,title):
     rect(x,y,u,v,'#A2B8C4',.7)
     text(x+17,y+22,title,17,teal)
     poly((x+15,y+40),(u-15,y+40),col='#C0CDD3',width=.6)
-def wire(n,p,q,align=None):
+def wire(n,p,q,align=None,bends=()):
     w=put('WIRE',zIndex=-1)
-    put('LINE',lineGroup=w,startX=p[0],startY=-p[1],endX=q[0],endY=-q[1],strokeColor=green,strokeWidth=1.1,strokeStyle='SOLID',fillColor=None,fillStyle='NONE')
+    for a,b in zip((p,*bends),(*bends,q)):
+        put('LINE',lineGroup=w,startX=a[0],startY=-a[1],endX=b[0],endY=-b[1],strokeColor=green,strokeWidth=1.1,strokeStyle='SOLID',fillColor=None,fillStyle='NONE')
     attr(w,'NET',n,q[0] if align else None,q[1]-7,align or 'LEFT_BOTTOM',12,blue)
 def place(ref,x,y,omit=()):
     x,y=round(x/5)*5,round(y/5)*5
@@ -141,13 +151,13 @@ def place(ref,x,y,omit=()):
     for key,value in [('Symbol',uid('S'+k)),('Device',uid(devicekey(ref))),('Footprint',uid('F'+k)),('Unique ID',uid(ref))]:
         attr(id,key,value)
     attr(id,'Designator',ref,x,y-h-11,'CENTER_MIDDLE',14,ink)
-    attr(id,'Name',b['value'],x,y+h+12,'CENTER_MIDDLE',13,ink)
+    attr(id,'Name','={Manufacturer Part}')
+    attr(id,'Value',b['value'],x,y+h+12,'CENTER_MIDDLE',13,ink)
     for num,u,v in P:
         n=b['nets'][num-1];a=x+u;t=y+v;d=1 if u>0 else -1
         if num in omit:continue
         if n=='-':
-            poly((a-2.5,t-2.5),(a+2.5,t+2.5),col=grey)
-            poly((a-2.5,t+2.5),(a+2.5,t-2.5),col=grey)
+            attr(id+'-'+uid('pin'+k+str(num)),'NO_CONNECT','yes',a,t,'LEFT_BOTTOM')
         else:wire(n,(a,t),(a+d*(70 if k=='MCU' else 60),t),'RIGHT_MIDDLE' if d==1 else 'LEFT_MIDDLE')
 def pair(ref1,ref2,x,y):
     x,y=round(x/5)*5,round(y/5)*5
@@ -245,7 +255,12 @@ def sch(pg):
         place('U'+str(i+8),305,351)
         text(57,572,'nSLEEP 共用 PE14。nFAULT 独立上拉。',14,grey)
         zone(602,86,1140,619,'02   外置 N 沟道全桥')
-        for m in range(4):place('Q'+str(j+m+1),743+(m//2)*260,249+m%2*216)
+        for m in range(2):
+            x=745+m*260
+            top='Q'+str(j+2*m+1);low='Q'+str(j+2*m+2)
+            place(top,x,245,[3]);place(low,x,460,[2])
+            n=parts[top]['nets'][2]
+            wire(n,(x+55,270),(x+55,435),'LEFT_MIDDLE',[(x+100,270),(x+100,435)])
         text(634,574,'MA 与 MB 为桥臂中点。两只低侧管共用分流器。',14,grey)
         zone(1156,86,1535,619,'03   电机与编码器     /     直插 6P')
         place('M'+str(i),1387,273)
@@ -291,11 +306,11 @@ def pcb():
         put('STRING',text=s,**lettering(x,y,h))
         occupied.append((x-.48*h*len(s),y-h,x+.48*h*len(s),y+h))
     label(17,14.8,'+  12V IN  -',1.0)
-    label(7.5,50,'ON',1.1)
+    label(7.5,50,'PWR',1.1)
     label(6,63,'12V OUT',.96)
-    label(6,65,'+  /  -',.9)
+    label(10,55,'+',1.0);label(10,59,'-',1.0)
     for i,x in enumerate([51,94,137],1):
-        label(x,1.6,'M%d    A+  5V  A  B  G  B-'%i,.88)
+        label(x,1.6,'M%d    M1  5V  A  B  G  M2'%i,.88)
     for i,x in enumerate([19,47,109],1):label(x,114,'S%d   G  5V  PWM'%i,1)
     label(62,53,'SWD   3V  IO  G  CK  RST',.94)
     label(65,91,'BOOT0    BOOT1',1.0)
@@ -304,9 +319,14 @@ def pcb():
     label(149,50,'I2C   G  3V  C  D',.98)
     label(139,80,'OLED   G  3V  C  D',1.1)
     label(141,86,'0.96 in    I2C',1.15)
+    put('POLY',width=5,path=['R',unit(125),unit(-74),unit(28),unit(27),0,0],polyType='NORMAL',**copper(3))
     label(140,105,'F407   /   DRIVE 3',2.1)
     label(140,109,'REV A    12V    3 x H-BRIDGE',1)
     label(109,70,'ICM-42688-P',.92)
+    for b in parts.values():
+        x,y,k=b['x'],b['y'],b['pkg']
+        w,l={'MCU':(14,14),'DRV':(4,4),'BUCK':(3,3),'IMU':(3,2.5),'EL':(10,10),'XT':(15.6,10),'L':(7.6,7.6),'PM':(7,10),'NM':(7,10),'XH':(17.6,6.9),'LDO':(8,6.6),'SW':(6.8,13),'BUF':(5,6.4),'PH':(5,6),'KEY':(4,3),'XTAL':(3.2,2.5)}.get(k,(0,0))
+        if w:occupied.append((x-w/2,y-l/2,x+w/2,y+l/2))
     for ref,b in parts.items():
         x,y,k=b['x'],b['y'],b['pkg'];cid=uid('pcb'+ref)
         a={'Unique ID':uid(ref),'Reuse Block':'','Group ID':'','Channel ID':'','DeviceName':enc(dict(name=b['value'],source='',uuid=uid(devicekey(ref))))}
@@ -330,7 +350,10 @@ def pcb():
             put('ATTR',cid+uid(key)[:5],parentId=cid,key=key,value=value,keyVisible=False,valueVisible=show,**lettering(px,py,.8))
     traces,vias=json.loads(Path('src/routes.json').read_text())
     for n,z,w,x,y,u,v in traces:
-        put('LINE',startX=unit(x),startY=unit(-y),endX=unit(u),endY=unit(-v),width=unit(w),**copper(z,n))
+        # Wider bus sections consist of overlapping conductors within the 100 mil segment limit.
+        for off in ([0] if w<=2.5 else [-(w-2.5)/2,(w-2.5)/2]):
+            dx,dy=(off,0) if x==u else (0,off)
+            put('LINE',startX=unit(x+dx),startY=unit(-y-dy),endX=unit(u+dx),endY=unit(-v-dy),width=unit(min(w,2.5)),**copper(z,n))
     for n,x,y,d,h in vias:
         put('VIA',groupId=0,locked=False,zIndex=-1,netName=n,ruleName='',centerX=unit(x),centerY=unit(-y),holeDiameter=unit(h),viaDiameter=unit(d),viaType='NORMAL',topSolderExpansion=None,bottomSolderExpansion=None)
     for i,n in enumerate(['GND','VM']):
