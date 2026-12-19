@@ -188,7 +188,7 @@ def sch(pg):
     put('CANVAS','CANVAS',originX=0,originY=0)
     rect(0,0,1560,1160,ink,1.5)
     text(32,39,name,26,navy)
-    text(1525,37,'DRIVE 3    /    STM32F407VET6      •      REV A      /      0'+str(pg)+'   OF   07',16,grey,'RIGHT_MIDDLE')
+    text(1525,37,'DRIVE 3    /    STM32F407VET6      •      REV B      /      0'+str(pg)+'   OF   07',16,grey,'RIGHT_MIDDLE')
     poly((28,68),(1532,68),col=teal,width=2)
     text(30,1137,'F407-DRIVE3     /     12 V BRUSHED MOTOR CONTROL',13,grey)
     text(1525,1137,'同名网络跨页相连      ×  预留或未用       /       工程样板 · 待实测',13,grey,'RIGHT_MIDDLE')
@@ -304,27 +304,32 @@ def pcb():
     def label(x,y,s,h=1.1):
         put('STRING',text=s,**lettering(x,y,h))
         occupied.append((x-.48*h*len(s),y-h,x+.48*h*len(s),y+h))
-    label(17,14.8,'+  12V IN  -',1.0)
-    label(7.5,50,'PWR',1.1)
-    label(6,63,'12V OUT',.96)
-    label(10,55,'+',1.0);label(10,59,'-',1.0)
-    for i,x in enumerate([51,94,137],1):
-        label(x,1.6,'M%d    M1  5V  A  B  G  M2'%i,.88)
-    for i,x in enumerate([19,47,109],1):label(x,114,'S%d   G  5V  PWM'%i,1)
-    label(62,53,'SWD   3V  IO  G  CK  RST',.94)
-    label(65,91,'BOOT0    BOOT1',1.0)
-    label(73,93,'RESET',.95)
-    label(128,50,'UART   G  3V  TX  RX',.98)
-    label(149,50,'I2C   G  3V  C  D',.98)
-    label(139,80,'OLED   G  3V  C  D',1.1)
-    label(141,86,'0.96 in    I2C',1.15)
-    put('POLY',width=5,path=['R',unit(125),unit(-74),unit(28),unit(27),0,0],polyType='NORMAL',**copper(3))
-    label(140,105,'F407   /   DRIVE 3',2.1)
-    label(140,109,'REV A    12V    3 x H-BRIDGE',1)
-    label(109,70,'ICM-42688-P',.92)
+    occupied.extend((x-3,y-3,x+3,y+3) for x,y in holes)
+    label(6.3,59,'12V',1.1)
+    label(7,62.6,'+',1.2);label(7,55.4,'-',1.2)
+    label(4,48.5,'PWR',.9)
+    label(4.7,76,'12V OUT',.88)
+    label(8,69.8,'+',1);label(8,73,'-',1)
+    for i,x in enumerate(motors,1):
+        label(x,.81,'M%d   OUT1  5V  A  B  G  OUT2'%i,.72)
+    for i,(x,y) in enumerate(bucks[1:],1):label(x-2,97.8,'S%d   G  5V  PWM'%i,.93)
+    for i,t in enumerate(['3V','IO','G','CK','R']):
+        label(87.9,45.08-2.54*i,t,.76)
+    label(90,31.8,'SWD',.86)
+    label(16.7,73.6,'BOOT0',.78);label(23.7,73.6,'BOOT1',.78)
+    label(29,77,'RESET',.85)
+    label(64.5,93.5,'UART   G  3V  TX  RX',.81)
+    label(80.5,93.5,'I2C   G  3V  C  D',.81)
+    label(79,54,'OLED   G  3V  C  D',1)
+    put('POLY',width=5,path=['R',unit(65),unit(-48.5),unit(28),unit(27),0,0],polyType='NORMAL',**copper(3))
+    label(79,61,'F407 / DRIVE 3',1.65)
+    label(79,64.2,'REV B    94 x 99   /   12V',.97)
+    label(79,71,'0.96 in    I2C',.94)
+    label(61,65.2,'IMU',.84)
     for b in parts.values():
         x,y,k=b['x'],b['y'],b['pkg']
-        w,l={'MCU':(14,14),'DRV':(4,4),'BUCK':(3,3),'IMU':(3,2.5),'EL':(10,10),'XT':(15.6,10),'L':(7.6,7.6),'PM':(7,10),'NM':(7,10),'XH':(17.6,6.9),'LDO':(8,6.6),'SW':(6.8,13),'BUF':(5,6.4),'PH':(5,6),'KEY':(4,3),'XTAL':(3.2,2.5)}.get(k,(0,0))
+        w,l={'MCU':(14,14),'DRV':(4,4),'BUCK':(3,3),'IMU':(3,2.5),'EL':(10,10),'XT':(17.3,15.6),'L':(7.6,7.6),'PM':(7,10),'NM':(7,10),'XH':(17.6,6.9),'LDO':(8,6.6),'SW':(6.8,13),'BUF':(5,6.4),'PH':(7,6),'KEY':(4,3),'XTAL':(3.2,2.5)}.get(k,(0,0))
+        if k=='XT':x-=3.85
         if w:occupied.append((x-w/2,y-l/2,x+w/2,y+l/2))
     for ref,b in parts.items():
         x,y,k=b['x'],b['y'],b['pkg'];cid=uid('pcb'+ref)
@@ -337,7 +342,7 @@ def pcb():
             show=key=='Designator'
             px,py=x,y
             if show:
-                w=.32*len(ref)+.23
+                w=.30*len(ref)+.21
                 for step in range(3,38):
                     found=False
                     for dx,dy in [(0,-1),(0,1),(-1,0),(1,0),(-.8,-.7),(.8,-.7),(-.8,.7),(.8,.7)]:
@@ -346,6 +351,7 @@ def pcb():
                         if not any(px+w>l and px-w<r and py+.59>t and py-.59<u for l,t,r,u in occupied):
                             occupied.append((px-w,py-.59,px+w,py+.59));found=True;break
                     if found:break
+                if not found:raise ValueError('No space for '+ref)
             put('ATTR',cid+uid(key)[:5],parentId=cid,key=key,value=value,keyVisible=False,valueVisible=show,**lettering(px,py,.8))
     traces,vias=json.loads(Path('src/routes.json').read_text())
     for n,z,w,x,y,u,v in traces:
@@ -362,4 +368,3 @@ def pcb():
 if __name__=='__main__':
     project()
     pcb()
-

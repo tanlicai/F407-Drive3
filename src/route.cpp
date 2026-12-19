@@ -1,7 +1,7 @@
 // Grid in tenths of a millimetre. Top and bottom routing, GND and VM inner planes.
 #include <bits/stdc++.h>
 using namespace std;
-const int W=1661,H=1161,N=W*H,inf=1e9;
+const int W=941,H=991,N=W*H,inf=1e9;
 int obs[2*N],hole[N],distv[2*N],prevp[2*N],tree[2*N],wide[2*N];
 int dx[]={1,1,0,-1,-1,-1,0,1},dy[]={0,1,1,1,0,-1,-1,-1};
 int X(int p){return p%W;} int Y(int p){return (p%N)/W;}

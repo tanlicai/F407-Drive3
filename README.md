@@ -1,10 +1,10 @@
-# F407 Drive3 · 三路有刷电机主驱一体板
+﻿# F407 Drive3 · 三路有刷电机主驱一体板
 
 供使用三台带 AB 编码器的 12 V 有刷电机和三只 20 kg 舵机的移动机器人使用。STM32F407VET6 在同一块板上处理运动控制、反馈采集和调试。电机采用 DRV8701E 与外置 MOS 全桥。三只舵机各用一路独立 5 V 降压，减小启动时对主控和编码器供电的影响。
 
-**Rev A 是待打样设计。** 嘉立创 EDA 专业版 4.1.117 已回读七页原理图和四层 PCB。两份网表与设计表逐脚一致，原理图与 PCB 的严格 DRC 均未报告违规。负载能力、温升、EMI、整机可靠性和实际连接器配合尚未实测。仓库不含运动控制固件。
+**Rev B 是待打样设计。** 嘉立创 EDA 专业版 4.1.117 已回读七页原理图和四层 PCB。两份网表与设计表逐脚一致，原理图与 PCB 的严格 DRC 均未报告违规。负载能力、温升、EMI、整机可靠性和实际连接器配合尚未实测。仓库不含运动控制固件。
 
-[查看原理图 PDF](docs/原理图.pdf) · [PCB 与装配 PDF](docs/PCB.pdf) · [演示视频 MP4](https://raw.githubusercontent.com/tanlicai/F407-Drive3/main/docs/Drive3-demo.mp4) · [目标验收表](docs/目标验收表.md) · [BOM](docs/BOM.csv) · [引脚表](docs/引脚表.csv) · [制板资料](docs/Drive3-RevA-Gerber.zip)
+[查看原理图 PDF](docs/原理图.pdf) · [PCB 与装配 PDF](docs/PCB.pdf) · [演示视频 MP4](https://raw.githubusercontent.com/tanlicai/F407-Drive3/main/docs/Drive3-demo.mp4) · [目标验收表](docs/目标验收表.md) · [BOM](docs/BOM.csv) · [引脚表](docs/引脚表.csv) · [制板资料](docs/Drive3-RevB-Gerber.zip)
 
 ![嘉立创 EDA 导出的顶层装配与走线](docs/顶层布局.png)
 
@@ -17,7 +17,7 @@ git clone https://github.com/tanlicai/F407-Drive3.git
 Set-Location F407-Drive3
 ```
 
-板框 166 × 116 mm，四角各有一个 Ø3.2 mm 安装孔，中心距相邻边各 4 mm。设定叠层自上而下为元件及信号、GND、VM、底层信号。铜厚设计值约 35 µm，成品厚度约 1.6 mm。制板前向厂家核对内层铜厚、孔铜和叠层。XT60 插合面伸出板边，外壳需留开口。
+板框 94 × 99 mm，四角各有一个 Ø3.2 mm 安装孔，中心距相邻边各 4 mm。设定叠层自上而下为元件及信号、GND、VM、底层信号。铜厚设计值约 35 µm，成品厚度约 1.6 mm。制板前向厂家核对内层铜厚、孔铜和叠层。安装孔中心距为 86 × 91 mm。XT60 插合面从左边伸出约 5.5 mm，按库封装估算未接线外廓约 99.5 × 99 mm。100 mm 限制按板框验收，外壳设计另需考虑制造公差、插合与走线空间。OLED 预留 28 × 27 mm。
 
 ## 电源与接线
 
@@ -58,8 +58,9 @@ python -m unittest discover -s tests -v
 | test_04_project | 本地工程与设计表 | 173 个器件、626 个器件焊盘、七页原理图、两块已计算内层覆铜 |
 | test_05_reject_wrong_vcc | 将副本的 M1 第 2 脚改为 3V3 | 拒绝并报告 pin 2 expected 5V，恢复后通过 |
 | test_06_drill | 读取 Gerber 包中的钻孔表 | 铜层齐全，复位键无伪通孔，最小钻径约 0.30 mm |
+| test_07_board_size | 同时读 PCB 边框、Gerber 铣边与非金属化孔文件 | 94 × 99 mm，板框闭合，四个孔中心与设计一致 |
 
-测试结束应显示 `Ran 6 tests` 和 `OK`。演示中 10.0、12.0、12.6 V 分别对应理想 ADC 码 1880、2256、2369。异常用例显示 REJECT 后应出现 RESTORED。仅运行供电用例可执行 `python tests/test_drive.py Drive3.test_02_power -v`。
+测试结束应显示 `Ran 7 tests` 和 `OK`。演示中 10.0、12.0、12.6 V 分别对应理想 ADC 码 1880、2256、2369。异常用例显示 REJECT 后应出现 RESTORED。仅运行供电用例可执行 `python tests/test_drive.py Drive3.test_02_power -v`。
 
 ### 用嘉立创客户端复核
 

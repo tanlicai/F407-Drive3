@@ -1,4 +1,4 @@
-"""Run with python -m unittest discover -s tests -v from the repository root."""
+﻿"""Run with python -m unittest discover -s tests -v from the repository root."""
 import json
 from pathlib import Path
 import sys
@@ -88,11 +88,28 @@ class Drive3(unittest.TestCase):
 
     def test_06_drill(self):
         self.assertTrue(all(p[5] is None for p in lib['KEY']['pads']))
-        with zipfile.ZipFile(ROOT/'docs/Drive3-RevA-Gerber.zip')as z:
+        with zipfile.ZipFile(ROOT/'docs/Drive3-RevB-Gerber.zip')as z:
             self.assertTrue({'.G1','.G2','.GTL','.GBL','.GKO'}.issubset({Path(x).suffix for x in z.namelist()}))
             for f in z.namelist():
                 if f.endswith('.DRL'):
                     diam=[float(v)for v in re.findall(rb'T\d+C([\d.]+)',z.read(f))]
                     self.assertGreaterEqual(min(diam),.299)
+    def test_07_board_size(self):
+        # Compare the native outline and the actual exported cut path in mm.
+        outlines=[b['path']for t,_,b in read_pcb()[1] if t=='POLY' and b['polyType']=='BOARD_OUTLINE']
+        self.assertEqual(len(outlines),1)
+        self.assertEqual([round(n*.0254,3) for n in outlines[0][3:5]],[94,99])
+        with zipfile.ZipFile(ROOT/'docs/Drive3-RevB-Gerber.zip') as z:
+            edges=z.read('Gerber_BoardOutlineLayer.GKO')
+            self.assertIn(b'%MOMM*%',edges)
+            self.assertIn(b'%FSLAX45Y45*%',edges)
+            xy=re.findall(rb'G01X(-?\d+)Y(-?\d+)D0[12]',edges)
+            self.assertEqual(xy[0],xy[-1])
+            for axis,target in zip(zip(*xy),(94,99)):
+                nums=list(map(int,axis))
+                self.assertEqual((max(nums)-min(nums))/100000,target)
+            holes=z.read('Drill_NPTH_Through.DRL')
+            self.assertEqual({(float(x),float(y)) for x,y in re.findall(rb'X([.\d]+)Y-([.\d]+)',holes)},
+                             {(4,4),(4,95),(90,4),(90,95)})
 if __name__=='__main__':unittest.main()
 
