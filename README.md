@@ -6,7 +6,21 @@
 
 [查看原理图 PDF](docs/原理图.pdf) · [PCB 与装配 PDF](docs/PCB.pdf) · [演示视频 MP4](https://raw.githubusercontent.com/tanlicai/F407-Drive3/main/docs/Drive3-demo.mp4) · [目标验收表](docs/目标验收表.md) · [BOM](docs/BOM.csv) · [引脚表](docs/引脚表.csv) · [制板资料](docs/Drive3-RevB-Gerber.zip)
 
-![嘉立创 EDA 导出的顶层装配与走线](docs/顶层布局.png)
+[![Rev B 三维装配动画](docs/Drive3-preview.gif)](https://raw.githubusercontent.com/tanlicai/F407-Drive3/main/docs/Drive3-demo.mp4)
+
+### 观看设计演示
+
+[下载 1080p 中文配音版 MP4](https://raw.githubusercontent.com/tanlicai/F407-Drive3/main/docs/Drive3-demo.mp4) · [简体中文字幕](docs/Drive3-zh.srt) · [三维装配示意](docs/三维装配示意.png) · [嘉立创导出的顶层布局](docs/顶层布局.png)
+
+| 进度 | 内容 |
+|---|---|
+| 00:00 | 整板装配、外形尺寸和 XT60 伸出空间 |
+| 00:18 | 三组全桥与六针接口逐脚说明 |
+| 00:37 | 舵机独立供电、主控、IMU 与 OLED |
+| 00:59 | 采样模型、输入变化和故障注入 |
+| 01:19 | 网表与 DRC 复核、首板实测计划 |
+
+视频约 99 秒，使用本地合成中文女声、配乐和字幕。画面依据 Rev B 元件位置与布线绘制，器件高度、屏幕内容、换向和电流流向作说明用。电压示例来自理想模型，测试和网表比对取自本工程的实际输出。三维示意不用于外壳开模或装配公差验收。
 
 ## 打开工程
 
