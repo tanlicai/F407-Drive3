@@ -9,16 +9,16 @@ from board import parts
 
 exe=os.getenv('LCEDA_CLI') or shutil.which('lceda-pro') or 'D:/Program Files/lceda-pro/lceda-pro.exe'
 def cli(*args):
-    p=subprocess.run([exe,*args],capture_output=True,timeout=95)
+    p=subprocess.run([exe,*args],capture_output=True,timeout=165)
     r=json.loads(p.stdout.decode('utf8'))
     if not r['ok']:raise RuntimeError(r['error'])
     return r['value']
 
 def call(js):
-    return cli('invoke','--session',session,'--code',js)
+    return cli('invoke','--session',session,'--timeout','125000','--code',js)
 
 def activate(uuid):
-    ok=call("const e=eda.dmt_EditorControl,t=await e.openDocument("+json.dumps(uuid)+");await e.activateDocument(t);return await e.waitForDocumentReady(t,15000)")
+    ok=call("const e=eda.dmt_EditorControl,t=await e.openDocument("+json.dumps(uuid)+");await e.activateDocument(t);return await e.waitForDocumentReady(t,60000)")
     if not ok:raise RuntimeError('Document unavailable')
 
 def compare(data):
@@ -31,11 +31,11 @@ if __name__=='__main__':
     path=Path('F407-Drive3/F407-Drive3.eprj3').resolve()
     session=cli('open','--path',path.as_posix(),'--headless')['sessionId']
     try:
-        for _ in range(20):
+        for _ in range(30):
             sheets=call('return await eda.dmt_Schematic.getAllSchematicPagesInfo()')
-            if sheets and len(sheets)==7:break
+            if sheets and len(sheets)==8:break
             time.sleep(1)
-        assert len(sheets)==7
+        assert len(sheets)==8
         for page in sheets:activate(page['uuid'])
         compare(call('return await eda.sch_Netlist.getNetlist()'))
         sch=call('return await eda.sch_Drc.check(true,false,true)')

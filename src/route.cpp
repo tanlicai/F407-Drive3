@@ -37,14 +37,14 @@ void block(int n,int l,double x,double y,double u,double v,double r,bool pad=fal
   int p=i+W*j;
   double d=hypot(a,b)-r;
   if(dynamicRoute){
-   if(d<.435)paint(2*N+p,n);
-   for(int z=0;z<2;z++)if((l==0||l==z+1)&&d<.2249)paint(p+z*N,n);
+   if(d<.42)paint(2*N+p,n);
+   for(int z=0;z<2;z++)if((l==0||l==z+1)&&d<.227)paint(p+z*N,n);
    if(via&&d<.38)hole[p]=-1;
    continue;
   }
-  if(d<.435)mark(hole[p],(pad||via)?-1:n);
+  if(d<.42)mark(hole[p],(pad||via)?-1:n);
   for(int z=0;z<=1;z++)if(l==0||l==z+1){
-   if(d<.2249)mark(obs[p+N*z],n);
+   if(d<.227)mark(obs[p+N*z],n);
    if(d<.28)mark(wide[p+N*z],n);
   }
  }
@@ -55,9 +55,9 @@ void padBlock(int n,int l,double x,double y,double w,double h){
  for(int j=int((y-h/2-.5)*10);j<=(y+h/2+.5)*10;j++){
   int p=i+W*j;
   double d=hypot(max(0.,abs(i*.1-x)-w/2),max(0.,abs(j*.1-y)-h/2));
-  if(d<.435)hole[p]=-1;
+  if(d<.42)hole[p]=-1;
   for(int z=0;z<=1;z++)if(l==0||l==z+1){
-   if(d<.2249)mark(obs[p+N*z],n);
+   if(d<.227)mark(obs[p+N*z],n);
    if(d<.28)mark(wide[p+N*z],n);
   }
  }
@@ -102,13 +102,13 @@ void connect(int n){
    if(tree[p]==n){end=p;break;}
    if(freeAt(hole[p%N],n)){
     if(plane){end=p;break;}
-    push(p<N?p+N:p-N,c+175+price(2*N+p%N)*3,p);
+    push(p<N?p+N:p-N,c+225+price(2*N+p%N)*3,p);
    }
    if(c>(plane?1800:mind*2.4+7500))continue;
    for(int i=0;i<8;i++){
     int d=dx[i]+dy[i]*W,b=p+d;
     if(X(b)<9||X(b)>W-10||Y(b)<9||Y(b)>H-10||!freeAt(obs[b],n))continue;
-    int cost=(i%2?14:10)+(prevp[p]>=0&&p-prevp[p]!=d?8:0);
+    int cost=(i%2?14:10)+(prevp[p]>=0&&p-prevp[p]!=d?13:0);
     if(!freeAt(wide[b],n))cost+=n==3||n==4?7:1;
     push(b,c+cost+price(b),p);
    }
@@ -118,8 +118,8 @@ void connect(int n){
   if(end<0){route.missing=true;if(penalty>=12)cerr<<"open "<<n<<" "<<X(a)<<" "<<Y(a)<<" -> "<<X(goal)<<" "<<Y(goal)<<endl;continue;}
   auto via=[&](int p){
    route.center.push_back(2*N+p%N);double x=X(p)*.1,y=Y(p)*.1;
-   log<<n<<" 0 0.55 "<<x<<" "<<y<<" 0 0\n";
-   block(n,0,x,y,x,y,.275,false,true);add(p%N+N);add(p%N);
+   log<<n<<" 0 0.52 "<<x<<" "<<y<<" 0 0\n";
+   block(n,0,x,y,x,y,.26,false,true);add(p%N+N);add(p%N);
   };
   if(plane&&tree[end]!=n)via(end);
   route.center.push_back(end);int p=end;
@@ -167,7 +167,7 @@ int main(){
  dynamicRoute=true;
  set<int> retry(order.begin(),order.end());retry.erase(1);retry.erase(2);
  int best=100000;
- for(int pass=0;pass<70;pass++){
+ for(int pass=0;pass<125;pass++){
   for(int n:order)if(retry.count(n)){
    for(int p:routes[n].area)cover[p]--;
    routes[n]=Route();
@@ -192,12 +192,7 @@ int main(){
    for(int i:order)f<<routes[i].lines;
   }
   if(!conflicts)break;
-  penalty+=9;
+  penalty+=pass<45?9:2;
  }
  for(int i:order)cout<<routes[i].lines;
 }
-
-
-
-
-

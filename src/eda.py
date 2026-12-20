@@ -27,7 +27,7 @@ def save(path,chunks):
     path.write_text('\n'.join(chunks).rstrip('|'),encoding='utf8',newline='\n')
 def pinmap(b):
     k=b['pkg'];N=len(b['nets'])
-    if k in ['R','C','U1','U2','U10','U22','TA','EL','RS','L','TVS','Z','PTC','KEY']:
+    if k in ['R','C','U1','U2','U10','U22','TA','EL','RS','L','TVS','Z','PTC','KEY','PTCMAIN','SMA','SMC','BEAD','CM','POL','LG','LR','LY']:
         return 14,8,[(1,-30,0),(2,30,0)]
     p=list(range(1,N+1))
     left,right=p,[];step=25;w=50
@@ -35,10 +35,15 @@ def pinmap(b):
         left=[6,11,19,28,50,75,100,22,21,20,10,27,74,99,49,73,12,13,14,94,37,72,76,68,69,92,93,51,52,53,54,36,15,16,17,18,23,24,25,31,32,59,60,63,64,40,42,44,45,39]
         right=[41,43,55,56,57]+[a for a in p if a not in left+[41,43,55,56,57]]
         w=100;step=18
-    if k=='DRV':left=[1,2,3,4,7,8,6,12,13,14,15,9,10];right=[17,18,19,24,23,22,21,20,11,5,16,25];w=80;step=25
+    if k=='DRV':
+        left=[38,39,37,35,36,33,34,55,56,1,2,3,4,5,6,7,8,9,14,10,11,12,13,15,16,17,18,40,57]
+        right=[53,52,51,48,49,50,46,45,44,26,27,28,24,23,22,19,20,21,29,30,31,41,42,43,25,47,32,54]
+        w=110;step=27
+    if k=='INA':left,right=[8,7,1,4],[2,3,6,5];w=65;step=35
+    if k=='NAND':left,right=[1,3,6],[5,4,2];w=45;step=32
     if k=='BUF':left=[1,3,5,9,11,13,14];right=[2,4,6,8,10,12,7];w=65;step=30
     if k=='IMU':left=[8,5,6,7,9,2,3];right=[12,13,14,1,4,10,11];w=65;step=30
-    if k=='BUCK':left=[8,1,10,3,9];right=[7,6,2,4,5];w=55
+    if k=='BUCK':left=[1,6,5,4,10,3,11];right=[13,2,12,8,7,9];w=75;step=28
     if k=='LDO':left,right=[3,1],[2,4]
     if k=='XTAL':left,right=[1,2],[3,4]
     if k in ['PM','NM']:left,right=[1],[2,3];w=35;step=50
@@ -66,14 +71,19 @@ def symbol(b):
     w,h,P=pinmap(b);simple=w==14
     put('PART',pid,title='',BBOX=[-w,-h,w,h])
     def line(*p):poly(*p,partId=pid,width=1.6)
-    if k in ['C','U1','U2','U10','U22','TA','EL']:
+    if k in ['C','U1','U2','U10','U22','TA','EL','CM','POL']:
         line((-14,0),(-3,0));line((3,0),(14,0));line((-3,-9),(-3,9));line((3,-9),(3,9))
-        if k in ['EL','TA']:line((-12,-6),(-6,-6));line((-9,-9),(-9,-3))
-    elif k in ['Z','TVS']:
+        if k in ['EL','TA','POL']:line((-12,-6),(-6,-6));line((-9,-9),(-9,-3))
+    elif k in ('LR','LG','LY'):
+        line((-14,0),(-7,0),(-7,-7),(7,0),(-7,7),(-7,0));line((7,-7),(7,7));line((7,0),(14,0))
+        for i in (-3,2):line((i,-7),(i+5,-12),(i+2,-12))
+    elif k in ('PTC','PTCMAIN'):
+        rect(-13,-5,13,5,width=1.3,partId=pid);line((-14,0),(14,0))
+    elif k in ['Z','TVS','SMA','SMC']:
         line((-14,0),(14,0));line((-10,-8),(-8,-8),(-8,8),(-6,8));line((8,-8),(-8,0),(8,8),(8,-8))
     elif k=='KEY':
         line((-14,0),(-10,0),(9,-8));line((9,0),(14,0))
-    elif k=='L':
+    elif k in ['L','BEAD']:
         line(*[(i-14,-round(7*abs(sin(i*pi/7)),2))for i in range(29)])
     elif k in ('PM','NM'):
         line((-35,0),(-16,0));line((-16,-16),(-16,16))
@@ -113,12 +123,34 @@ def canvas(pcb=False):
             put('LAYER_PHYS',['LAYER_PHYS',i],material='FR4' if i>=361 else None,thickness=t,permittivity=4.5 if i>=361 else None,lossTangent=0.02 if i>=361 else None,isKeepIsland=True,zIndex=z)
 def copper(layerId,n=''):
     return dict(groupId=0,locked=False,zIndex=-1,netName=n,layerId=layerId)
-def pad(i,num,x,y,a,shape,hole,ra,plated=True):
-    put('PAD',i,num=num,centerX=x,centerY=y,padAngle=a,hole=hole,defaultPad=shape,specialPad=[],padOffsetX=0,padOffsetY=0,relativeAngle=ra,plated=plated,padType='NORMAL',topSolderExpansion=1.6,bottomSolderExpansion=1.6,topPasteExpansion=None,bottomPasteExpansion=None,connectMode=None,spokeSpace=None,spokeWidth=None,spokeAngle=None,padLen=0,**copper(12 if hole else 1))
+def pad(i,num,x,y,a,shape,hole,ra,plated=True,paste=None):
+    put('PAD',i,num=num,centerX=x,centerY=y,padAngle=a,hole=hole,defaultPad=shape,specialPad=[],padOffsetX=0,padOffsetY=0,relativeAngle=ra,plated=plated,padType='NORMAL',topSolderExpansion=1.6,bottomSolderExpansion=1.6,topPasteExpansion=paste,bottomPasteExpansion=paste,connectMode='DIRECT' if hole and plated else None,spokeSpace=None,spokeWidth=None,spokeAngle=None,padLen=0,**copper(12 if hole else 1))
 def footprint(k):
     d=lib[k];doc('FOOTPRINT','F'+k,title=d['title'],description='',source='',tags=[])
     canvas()
-    for j,p in enumerate(d['pads']):pad('p'+str(j),*p)
+    for j,p in enumerate(d['pads']):
+        paste=None
+        if (k,p[0]) in [('BUCK','1'),('DRV','57')]:paste=-3937
+        if k=='BUCK' and p[0] in ['2','12']:paste=unit(-.047)
+        if k=='BUCK' and p[0] in ['3','11']:paste=unit(-.06)
+        if k=='DRV' and p[0]=='57':
+            half=unit(2.6)
+            p=list(p)
+            p[4]=dict(padType='POLYGON',path=[-half,-half,'L',half,-half,half,half,-half,half,-half,-half])
+        pad('p'+str(j),*p,paste=paste)
+    def stencil(pts):
+        path=[unit(pts[0][0]),unit(pts[0][1]),'L']
+        for x,y in pts[1:]+pts[:1]:path.extend((unit(x),unit(y)))
+        put('FILL',width=0,fillStyle='SOLID',path=[path],isBridgingCopper=False,networkList=[],refs=[],**copper(7))
+    if k=='BUCK':
+        # Two windows within the chamfered VAB pin 1, preserving the edge to VBST.
+        stencil([(-1.43,1.21),(-.34,1.21),(-.34,2.40),(-1.43,2.40)])
+        stencil([(-.16,1.21),(.41,1.21),(.90,1.70),(.90,2.40),(-.16,2.40)])
+    if k=='DRV':
+        # TI RVJ0056A stencil pattern, 1.07 mm square on 1.27 mm pitch.
+        for x in (-1.905,-.635,.635,1.905):
+            for y in (-1.905,-.635,.635,1.905):
+                stencil([(x-.535,y-.535),(x+.535,y-.535),(x+.535,y+.535),(x-.535,y+.535)])
     for width,path in d['silk']:
         put('POLY',width=width,path=path,polyType='NORMAL',**copper(3))
     return rows
@@ -166,18 +198,6 @@ def pair(ref1,ref2,x,y):
     
 def stack(x,y,refs,step=72):
     for j,r in enumerate(refs.split()):place(r,x,y+step*j)
-def buck(i,x,y):
-    j=10*(i+1)
-    place('U'+str(3+i),x+185,y+174)
-    stack(x+468,y+90,f'C{j} C{j+1} C{j+2}',66)
-    place('C'+str(j+3),x+730,y+90)
-    place('L'+str(i+1),x+730,y+156)
-    stack(x+988,y+90,f'C{j+4} C{j+5} C{j+6}',66)
-    pair('R'+str(j),'R'+str(j+1),x+490,y+294)
-    if i:
-        place('JS'+str(i),x+1350,y+135)
-        place('R'+str(j+2),x+1300,y+258)
-        text(x+865,y+294,'输出独立供电     禁止并联',14,teal)
 def sch(pg):
     global placed
     placed=set()
@@ -188,33 +208,52 @@ def sch(pg):
     put('CANVAS','CANVAS',originX=0,originY=0)
     rect(0,0,1560,1160,ink,1.5)
     text(32,39,name,26,navy)
-    text(1525,37,'DRIVE 3    /    STM32F407VET6      •      REV B      /      0'+str(pg)+'   OF   07',16,grey,'RIGHT_MIDDLE')
+    text(1525,37,'DRIVE 3    /    STM32F407VET6      •      REV C      /      0'+str(pg)+'   OF   08',16,grey,'RIGHT_MIDDLE')
     poly((28,68),(1532,68),col=teal,width=2)
     text(30,1137,'F407-DRIVE3     /     12 V BRUSHED MOTOR CONTROL',13,grey)
     text(1525,1137,'同名网络跨页相连      ×  预留或未用       /       工程样板 · 待实测',13,grey,'RIGHT_MIDDLE')
     if pg==1:
-        zone(25,86,1535,432,'01   输入与受控母线     /     C319012 只切换栅极控制电流')
-        place('J1',210,241);place('SW1',475,240)
-        stack(695,182,'R1 R2 D1',80)
-        place('Q1',957,242);place('Q2',1197,242)
-        stack(1410,186,'D2 C1',96)
-        note(58,384,['J1  的 3 脚为正，4 脚为负。电池端须串接适配线束的保险丝，检查极性后接入。     VM 为开关后的电池电压，关断时仍需断开电池再检修。'])
-        zone(25,450,1535,792,'02   逻辑侧降压     /     VM → 5V     •     供编码器与低压差稳压器')
-        buck(0,25,450)
-        note(1174,532,['EN 悬空启动，MODE 接地。','PG 开漏输出未使用。','反馈基准 0.6 V','标称输出 4.992 V','L1 饱和电流 12.3 A'])
-        zone(25,808,590,1110,'03   3.3 V 逻辑电源')
-        place('U2',207,965);stack(462,895,'C3 C4 C5',75)
-        zone(605,808,1095,1110,'04   电池电压检测    /    PC0')
-        pair('R3','R4',760,916);place('C2',853,992)
-        text(640,1067,'VM = 6.6 × VSNS    /    12 V 时 ADC 输入约 1.82 V',14,grey)
-        zone(1110,808,1535,1110,'05   小型 12 V 引出')
-        place('F1',1240,904);place('J2',1401,1000)
-        text(1135,1073,'PH 2P   /   F1 标称保持电流 0.75 A',14,grey)
+        zone(25,86,1535,395,'01   电池输入与保护     /     标称 12 V，按满电不高于 12.6 V 设计')
+        place('J1',196,230)
+        stack(409,179,'F2 D3 D2',74)
+        stack(644,179,'D1 R1 R2',74)
+        place('SW1',925,219)
+        place('Q1',1156,222);place('Q2',1405,222)
+        text(861,344,'F2 先于开关。电池端还需独立保险，主板无反接保护。',15,grey)
+        zone(25,410,920,752,'02   逻辑供电     /     5V 经磁珠与本地电容滤波，再降至 3V3')
+        stack(155,505,'FB1 C6 C3',85)
+        place('U2',445,572)
+        stack(732,505,'C4 C5',87)
+        text(334,702,'5V_L 仅供主控稳压器。大电流 5V 来自第 2 页。',15,grey)
+        zone(934,410,1535,752,'03   开关后电压检测    /    PC0')
+        pair('R3','R4',1135,530);place('C2',1230,625)
+        text(987,698,'VM = 6.6 × VSNS    /    VM 为 12 V 时约 1.82 V',15,grey)
+        zone(25,766,705,1110,'04   电源指示    /    上电可见')
+        for i in range(3):
+            pair('R'+str(70+i),'D'+str(10+i),191,865+82*i)
+            text(520,865+82*i,['VM  /  12V','5V  /  总线','3V3  /  逻辑'][i],16,teal)
+        zone(720,766,1535,1110,'05   母线储能与小功率 12 V 引出')
+        place('C1',856,886);place('F1',1102,886);place('J2',1410,902)
+        note(779,1004,['J2 为 PH 2P。F1 标称保持电流 0.75 A，不作动力输出。','板载 TVS 用于瞬态抑制，不能持续吸收制动能量。'])
     if pg==2:
+        zone(25,86,1535,470,'01   单路同步降压    /    TPS51388   ·   600 kHz   ·   5 V   ·   12 A 器件等级')
+        place('U3',250,288)
+        stack(568,190,'C10 C11 C12 C13',69);stack(808,190,'C14 C15 C16 C17',69)
+        stack(1058,190,'C18 R13 R14 R15',69)
+        place('L1',1377,208)
+        note(1204,290,['EN5 同时选择工作频率。','PG5 接 PD8。','BYP 连接 5V 输出。','FBG 接本地地。'])
+        zone(25,485,716,824,'02   反馈与前馈    /    VFB = 0.6 V')
+        pair('R10','R11',247,609);pair('R12','C27',247,709)
+        text(97,782,'0.6 × (1 + 110 / 15) = 5.00 V',16,teal)
+        zone(731,485,1535,824,'03   输出储能    /    共用 5V，外接负载电容需计入')
+        for j in range(6):place('C'+str(20+j),877+j%3*255,584+j//3*76)
+        place('C26',878,748)
+        text(1015,752,'标称合计 352 μF，需复核直流偏压降容。',14,grey)
         for i in range(1,4):
-            y=84+344*(i-1)
-            zone(25,y,1535,y+335,f'0{i}   舵机 {i}     /     SV{i}  独立 5 V · 目标短峰 3 A       /       PA{i-1}   TIM5_CH{i}')
-            buck(i,25,y)
+            x=25+(i-1)*507
+            zone(x,840,x+495,1110,f'0{i+3}   舵机 {i}   /   PA{i-1}   TIM5_CH{i}')
+            place('R'+str(i+20),x+120,970);place('JS'+str(i),x+386,973)
+            text(x+21,1079,'单路短峰目标 3 A，不能用此口反灌电源。',14,grey)
     if pg==3:
         zone(25,85,560,1110,'01   主控     /     LQFP100')
         place('U1',290,603)
@@ -247,12 +286,13 @@ def sch(pg):
         place('C68',717,1013)
         text(63,1071,'A、B 同时反相，保留正交相序。开漏输出由 R60 至 R65 上拉。',14,grey)
         zone(1025,568,1535,1110,'04   定时器与信号分配')
-        note(1064,665,['ENC 1    PA6  /  PA7           TIM3','ENC 2    PD12  /  PD13       TIM4','ENC 3    PC6  /  PC7           TIM8','','电机 PWM    PE9 / PE11 / PE13    TIM1','方向              PE8 / PE10 / PE12','舵机              PA0 / PA1 / PA2       TIM5','','USART1      PA9 / PA10    ·    3.3 V TTL','I2C1            PB6 / PB7','SPI2            PB12 至 PB15','','上电先将三路 PWM 置零。','确认无故障后再拉高 PE14。'])
-    if pg>=5:
+        note(1064,665,['ENC 1    PA6  /  PA7           TIM3','ENC 2    PD12  /  PD13       TIM4','ENC 3    PC6  /  PC7           TIM8','','电机 PWM    PE9 / PE11 / PE13    TIM1','方向与桥臂选择    SPI3','舵机              PA0 / PA1 / PA2       TIM5','','USART1      PA9 / PA10    ·    3.3 V TTL','I2C1            PB6 / PB7','SPI2            PB12 至 PB15','','PE14 唤醒，PE8 允许驱动。','详见第 8 页的硬件联锁。'])
+    if 5<=pg<=7:
         i=pg-4;j=i*100
-        zone(25,86,584,619,'01   PH / EN 栅极驱动     /     通道 '+str(i))
-        place('U'+str(i+8),305,351)
-        text(57,572,'nSLEEP 共用 PE14。nFAULT 独立上拉。',14,grey)
+        zone(25,86,584,619,'01   独立电流检测    /    通道 '+str(i))
+        place('U'+str(i+9),305,275)
+        place('R'+str(j),175,451);place('C'+str(j+3),435,451)
+        note(63,527,['20 mΩ 分流器两端独立取样，增益 20 V/V。','I'+str(i)+' 送 PC'+str(i)+'。低侧续流时读数不代表电机绕组电流。'])
         zone(602,86,1140,619,'02   外置 N 沟道全桥')
         for m in range(2):
             x=745+m*260
@@ -264,15 +304,28 @@ def sch(pg):
         zone(1156,86,1535,619,'03   电机与编码器     /     直插 6P')
         place('M'+str(i),1387,273)
         note(1190,426,['1   OUT1      /      6   OUT2','2   +5 V         /      5   GND','3   编码器 A   /      4   编码器 B','','目标 2 A 持续、3 A 短峰。','端子温升与插拔方向须实测。'])
-        zone(25,635,800,1110,'04   母线、充电泵与本地旁路')
-        for m in range(7):place('C'+str(j+m),166+m%3*246,739+m//3*116)
-        note(302,956,['C'+str(j+3)+' 接 VCP 与 VM 之间。','C'+str(j+4)+' 跨接 CPH 和 CPL。'])
-        text(61,1060,'功率回路就近闭合。驱动器 EP 焊接接地。',14,grey)
-        zone(815,635,1535,1110,'05   逐周期限流与电流采样')
-        pair('R'+str(j),'R'+str(j+1),975,743);place('RS'+str(i),1391,743)
-        place('R'+str(j+2),975,838);place('R'+str(j+3),1230,838)
-        pair('R'+str(j+4),'R'+str(j+5),975,929)
-        note(855,1007,['按 AVDD 4.8 V、增益 20 和 50 mV 偏移估算，斩波约 2.91 A。','SO 分压后送 PC'+str(i)+'。电流读数须扣除零点，续流期间不能直接套用。'])
+        zone(25,635,800,1110,'04   母线去耦与分流器')
+        for m in range(3):place('C'+str(j+m),166+m*246,751)
+        place('RS'+str(i),166,905)
+        note(312,879,['INA301A1 阈值电流典型值 80 μA。','15 kΩ 设定 1.2 V，标称约 3.0 A 触发。','检测到过流后锁存，三路共同关断。'])
+        text(68,1041,'三路保护共用 OC_N 与 OC_RST，复位前先撤销 ARM。',15,grey)
+        zone(815,635,1535,1110,'05   控制与指示    /    U9 见第 8 页')
+        pair('R'+str(74+i),'D'+str(14+i),1060,770)
+        a,b=[(8,7),(6,3),(2,1)][i-1]
+        note(862,877,[f'MA{i} 对应半桥 {a}，MB{i} 对应半桥 {b}。',f'IN{i} 接 PWM{i}。方向由 SPI 分配，换向前先进入高阻。','指示灯显示 PWM 指令，不能据此判断电机在旋转。','电机口目标持续 2 A，短峰触发点和温升待实测。'])
+    if pg==8:
+        zone(25,86,614,1110,'01   DRV8718S-Q1    /    8 半桥栅极驱动器')
+        place('U9',321,594)
+        text(54,1053,'HB4 和 HB5 不使用，上电保持高阻。',15,teal)
+        zone(630,86,1535,424,'02   电荷泵与电源旁路    /    外部检测，片内两组放大器不用')
+        for j in range(6):place('C'+str(70+j),794+282*(j%3),196+91*(j//3))
+        text(662,376,'SPI3   PC10 SCK   /   PC11 MISO   /   PC12 MOSI   /   PD2 CS',15,grey)
+        zone(630,440,1535,800,'03   硬件联锁    /    DRVOFF 高电平禁止驱动')
+        place('U13',845,605);stack(1166,541,'C76 R80 R81',77);stack(1410,541,'R82 R83',77)
+        text(664,747,'DRV_RUN、ARM、OC_N 全高才放行。必须保留默认 DRVOFF 输入模式。',15,grey)
+        zone(630,815,1535,1110,'04   电机使能许可与过流指示')
+        pair('R73','D13',830,918);pair('R74','D14',830,1032)
+        note(1192,907,['M_EN 表示外部硬件许可。','SPI 另需设置 EN_DRV。','','OC 亮表示过流线被拉低。','排除故障后由 PD9 复位。'])
     assert placed==set(refs),placed.symmetric_difference(refs)
     save(root/'sch'/'Drive3'/(name+'.esch2'),allrows+rows)
 def project():
@@ -294,6 +347,9 @@ def pcb():
     doc('PCB','pcb',board=uid('board'),parent='',title='Drive3',source='',zIndex=None)
     canvas(True)
     put('POLY',width=5,path=['R',0,0,unit(W),unit(H),0,0],polyType='BOARD_OUTLINE',**copper(11))
+    path=[unit(slot[0][0]),unit(-slot[0][1]),'L']
+    for x,y in slot[1:]+[slot[0]]:path.extend((unit(x),unit(-y)))
+    put('FILL',width=0,fillStyle='SOLID',path=[path],isBridgingCopper=False,networkList=[],refs=[],**copper(12))
     for n in sorted({n for b in parts.values() for n in b['nets'] if n!='-'}):
         put('NET',['NET',n],netType=None,specialColor=None,retLine=True,differentialName=None,isPositiveNet=False,equalLengthGroupName=None)
     for i,(x,y) in enumerate(holes):
@@ -312,23 +368,28 @@ def pcb():
     label(8,69.8,'+',1);label(8,73,'-',1)
     for i,x in enumerate(motors,1):
         label(x,.81,'M%d   OUT1  5V  A  B  G  OUT2'%i,.72)
-    for i,(x,y) in enumerate(bucks[1:],1):label(x-2,97.8,'S%d   G  5V  PWM'%i,.93)
+    for i,x in enumerate([29,41,53],1):label(x,97.93,'S%d G 5V P'%i,.8)
+    for x,v in [(4,'12V'),(9.5,'5V'),(15,'3V3')]:label(x,79.1,v,.84)
+    for i,x in enumerate(motors,1):label(x+8.7,36.9,'M%d PWM'%i,.72)
+    label(75,83.65,'M_EN',1);label(85,83.65,'OC',1)
+    label(16.3,65.35,'F2 20A',.75)
     for i,t in enumerate(['3V','IO','G','CK','R']):
         label(87.9,45.08-2.54*i,t,.76)
     label(90,31.8,'SWD',.86)
-    label(16.7,73.6,'BOOT0',.78);label(23.7,73.6,'BOOT1',.78)
-    label(29,77,'RESET',.85)
+    label(9,97,'BOOT0',.76);label(16,97,'BOOT1',.76)
+    label(31.6,76.5,'RST',.78)
     label(64.5,93.5,'UART   G  3V  TX  RX',.81)
     label(80.5,93.5,'I2C   G  3V  C  D',.81)
     label(79,54,'OLED   G  3V  C  D',1)
     put('POLY',width=5,path=['R',unit(65),unit(-48.5),unit(28),unit(27),0,0],polyType='NORMAL',**copper(3))
-    label(79,61,'F407 / DRIVE 3',1.65)
-    label(79,64.2,'REV B    94 x 99   /   12V',.97)
-    label(79,71,'0.96 in    I2C',.94)
-    label(61,65.2,'IMU',.84)
+    label(80.6,56,'F407 / DRIVE 3',1.2)
+    label(84.5,74,'REV C  12V',.94)
+    label(63,66.45,'IMU',.82)
+    occupied.extend([(58.5,51.6,70.4,53.35),(58.5,63.75,70.4,65.5),(68.6,52,70.45,65),(58.5,53,60.4,55.5),(58.5,61.3,60.4,64)])
+    occupied.extend([(12.1,61,19.9,64.2),(36.8,52.35,39.1,53.3),(28.8,47.9,39,54.9),(15,61,19,66.1)])
     for b in parts.values():
         x,y,k=b['x'],b['y'],b['pkg']
-        w,l={'MCU':(14,14),'DRV':(4,4),'BUCK':(3,3),'IMU':(3,2.5),'EL':(10,10),'XT':(17.3,15.6),'L':(7.6,7.6),'PM':(7,10),'NM':(7,10),'XH':(17.6,6.9),'LDO':(8,6.6),'SW':(6.8,13),'BUF':(5,6.4),'PH':(7,6),'KEY':(4,3),'XTAL':(3.2,2.5)}.get(k,(0,0))
+        w,l={'MCU':(14,14),'DRV':(8,8),'NAND':(3,3.2),'INA':(5,3),'POL':(8,8),'BUCK':(3,3),'IMU':(3,2.5),'EL':(10,10),'XT':(17.3,15.6),'L':(11.3,10),'PM':(7,10),'NM':(7,10),'XH':(17.6,6.9),'LDO':(8,6.6),'SW':(6.8,13),'BUF':(5,6.4),'PH':(7,6),'KEY':(4,3),'XTAL':(3.2,2.5)}.get(k,(0,0))
         if k=='XT':x-=3.85
         if w:occupied.append((x-w/2,y-l/2,x+w/2,y+l/2))
     for ref,b in parts.items():
@@ -356,7 +417,7 @@ def pcb():
     traces,vias=json.loads(Path('src/routes.json').read_text())
     for n,z,w,x,y,u,v in traces:
         # Wider bus sections consist of overlapping conductors within the 100 mil segment limit.
-        for off in ([0] if w<=2.5 else [-(w-2.5)/2,(w-2.5)/2]):
+        for off in ([0] if w<=2.5 else [-(w-2.5)/2,0,(w-2.5)/2]):
             dx,dy=(off,0) if x==u else (0,off)
             put('LINE',startX=unit(x+dx),startY=unit(-y-dy),endX=unit(u+dx),endY=unit(-v-dy),width=unit(min(w,2.5)),**copper(z,n))
     for n,x,y,d,h in vias:

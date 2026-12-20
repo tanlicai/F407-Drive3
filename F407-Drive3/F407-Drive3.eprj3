@@ -26,10 +26,10 @@
       "2975e14aacc0811a": {
         "uuid": "2975e14aacc0811a",
         "name": "Drive3",
-        "board": "",
+        "board": "2adcfcebc36f7f45",
         "source": "",
-        "version": "1797611574453",
-        "updateTime": 1797611574453
+        "version": "1797611000000",
+        "updateTime": 1797611000000
       }
     },
     "sheets": {
@@ -95,6 +95,15 @@
         "source": "",
         "version": "1797611000000",
         "updateTime": 1797611000000
+      },
+      "a6fd94bec7295a99": {
+        "uuid": "a6fd94bec7295a99",
+        "title": "08 驱动与联锁",
+        "schematic_uuid": "2975e14aacc0811a",
+        "zIndex": 8,
+        "source": "",
+        "version": "1797611000000",
+        "updateTime": 1797611000000
       }
     },
     "pcbs": {
@@ -104,8 +113,8 @@
         "board": "2adcfcebc36f7f45",
         "parent_uuid": "",
         "source": "",
-        "version": "1797640658591",
-        "updateTime": 1797640658591
+        "version": "1797611000000",
+        "updateTime": 1797611000000
       }
     },
     "panels": {},
@@ -119,6 +128,5 @@
   "config": {
     "defaultSheet": "d6c74e8a35f2fc38",
     "settings": {}
-  },
-  "default_sheet": "d6c74e8a35f2fc38"
+  }
 }
